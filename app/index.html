@@ -230,6 +230,10 @@ input,select,textarea{border-radius:16px}
 .vels [aria-pressed=true],#sheet .cfl [aria-pressed=true]{background:var(--btn);color:var(--on)}
 #sheet .vels{margin:12px 0 0}.cfl{display:grid;grid-template-columns:64px repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin:0 0 8px}.cfl span{font-weight:600}.cfl button{min-height:46px;padding:4px;border-radius:14px;background:var(--card);font-weight:600}.cfl [aria-pressed=false]{color:var(--soft)}
 #sheet .chips [data-a=cfp][aria-pressed=true]{background:var(--btn);color:var(--on)}
+.tr{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;min-height:44px;border-radius:14px}.tr svg{width:19px;height:19px;flex:none}
+.meal .tr{flex:1;font-size:15px;margin:6px 0 0;padding:4px 14px;background:light-dark(#ffffffb0,#ffffff14)}.meal .row>.tr+.slot.no{flex:1}
+.day .row>.tr{width:44px;margin-right:-10px;padding:0;color:var(--soft);background:none}
+@media(prefers-reduced-motion:no-preference){.nova .slot[data-a=open]{animation:entra .32s ease-out}.nova .tr svg{animation:roda .4s ease-out}@keyframes entra{from{opacity:0;transform:translateX(14px)}}@keyframes roda{from{transform:rotate(-180deg)}}}
 </style></head><body>
 <claude-header><strong>Ementa</strong><button id="tim" data-a="stoptim" hidden aria-label="Parar temporizador"></button><button id="cfg" data-a="mais" data-i="mais">Mais</button></claude-header>
 <main>
