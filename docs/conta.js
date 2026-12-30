@@ -50,7 +50,7 @@ FM.ctf=f=>ocupa(f,async()=>{const e=$('cem').value.trim(),p=$('cpw').value,c=f.d
 if(c){if(p.length<8)return aviso('A palavra-passe precisa de pelo menos 8 caracteres.');if(!$('cac').checked||!$('cid').checked)return aviso('Para criar a conta, tens de pôr os dois vistos.')}
 await nuvem();const u=c?await N.cria(e,p):await N.entra(e,p);
 if(c){await N.aceita(u,VERSAO)}else if((await N.ficha(u))?.versao!=VERSAO){espera=[u,e,j];if(f.isConnected){ctx={ed:1};show(`<form id="ctg">${topo('Falta um passo')}<p>Para guardar os teus dados na conta, precisamos da tua autorização.</p>${ACEITO}${ERRO}<div class="bar"><button class="main">Aceitar e continuar</button><button type="button" class="alt" data-a="naoac">Agora não</button></div></form>`)}return}
-await pronto(u,e,j);if(c)toast('Conta criada. Enviámos-te um email para confirmares o endereço.')});
+const g=pronto(u,e,j);if(c){tut();toast('Conta criada. Enviámos-te um email para confirmares o endereço.')}await g});
 FM.ctg=f=>ocupa(f,async()=>{if(!$('cac').checked||!$('cid').checked)return aviso('Para continuar, tens de pôr os dois vistos.');await N.aceita(espera[0],VERSAO);await pronto(...espera)});
 FM.cte=f=>ocupa(f,async()=>{const e=$('cem').value.trim();await nuvem();try{await N.repoe(e)}catch(x){if(!/user-not-found/.test(x?.code))throw x}show(`${topo('Vê o teu email')}<p>Se existir uma conta com ${esc(e)}, vais receber uma ligação para escolheres outra palavra-passe. Vê também no lixo.</p>`)});
 FM.cta=f=>ocupa(f,async()=>{if(!$('cce').checked)return aviso('Confirma que queres apagar a conta.');await nuvem();await N.confirma($('cpw').value);const fica=$('cfi').checked,u=P.u,copia=S;ger++;clearTimeout(tm);

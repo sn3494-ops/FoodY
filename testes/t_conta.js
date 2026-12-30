@@ -7,10 +7,10 @@ const A=await novo();ok('não carrega a nuvem sem conta',!await A.evaluate(()=>!
 await A.evaluate(()=>{fill();const s=today();put({['h:'+s+':a']:{k:612,p:30},['y:'+s]:71.5,['b:'+s+'-1']:{s:'cont',t:43.2}})});
 await A.evaluate(()=>ACT.conta('criar'));await A.waitForTimeout(400);await A.screenshot({path:'vis/ct1.png',fullPage:true});
 await A.fill('#cem',M);await A.fill('#cpw',PW);await A.click('#sheet .main');await A.waitForTimeout(200);ok('exige autorização',/dois vistos/.test(await A.innerText('#cerr')));
-await A.check('#cac');await A.check('#cid');await A.click('#sheet .main');ok('cria e guarda',await fim(A));
+await A.check('#cac');await A.check('#cid');await A.click('#sheet .main');ok('cria e guarda',await fim(A));ok('tutorial ao criar conta',/Passo 1 de 10/.test(await A.innerText('#sheet')));
 await A.evaluate(()=>ACT.conta());await A.waitForTimeout(500);ok('mostra estado',/Guardado na conta hoje/.test(await A.innerText('#sheet')));await A.screenshot({path:'vis/ct2.png'});
 const B=await novo();await entra(B,M,'errada-errada');await B.waitForTimeout(800);ok('palavra-passe errada',/não estão certos/.test(await B.innerText('#cerr')));
-await B.fill('#cpw',PW);await B.click('#sheet .main');ok('segundo aparelho',await fim(B)&&await W(B,()=>val('y:'+today())==71.5&&Object.keys(S).filter(k=>k[0]=='p').length>5));
+await B.fill('#cpw',PW);await B.click('#sheet .main');ok('sem tutorial ao entrar',!await B.evaluate(()=>!!document.querySelector('.tut')&&$('dlg').open));ok('segundo aparelho',await fim(B)&&await W(B,()=>val('y:'+today())==71.5&&Object.keys(S).filter(k=>k[0]=='p').length>5));
 await B.evaluate(()=>{put({['y:'+today()]:70.9})});await B.waitForTimeout(3300);ok('B guarda',await fim(B));
 await A.evaluate(()=>{close();put({'s:goal':1900})});await A.waitForTimeout(3300);ok('A recebe de B',await W(A,()=>val('y:'+today())==70.9));await fim(A);
 await B.evaluate(()=>ACT.sincr());ok('B recebe de A',await W(B,()=>val('s:goal')==1900));

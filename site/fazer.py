@@ -24,7 +24,7 @@ r('<style>','''<style>
 @font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}''')
 r('<div class="segs"><button data-a="seg" data-v="l">','<div class="segs" hidden><button data-a="seg" data-v="l">')
-r('data-a="welcome">Começar</button>','data-a="welcome">Começar</button> <button class="alt" data-a="sobre">Como funciona</button>')
+r('data-a="welcome">Começar</button>','data-a="welcome">Começar</button> <button class="alt" data-a="tut">Como funciona</button>')
 h=h.replace('</style></head>','.segs[hidden]{display:none}#start:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}#start p{flex:1 0 100%;margin:0 0 4px}#start button{margin:0}.cvt{display:grid;gap:10px;margin:16px 0 4px}.csg{margin:12px 0}.cerr{color:var(--red);font-weight:600;margin:10px 0 0}.cerr:empty{display:none}\n</style></head>')
 r('<script src="mais.js"></script>','<script src="mais.js"></script>\n<script src="config.js"></script>\n<script src="conta.js"></script>')
 (D/'index.html').write_text(h)
