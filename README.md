@@ -15,6 +15,10 @@ Aplicação de refeições e compras para o dia a dia, em português de Portugal
 - `precos/`: scripts de leitura e comparação de preços. Correm a partir desta pasta e guardam as páginas em `precos/web/`, que não vai para o repositório.
 - `testes/`: testes com Playwright.
 
+## Novidades
+
+Cada função nova leva uma entrada no topo de `NOV`, em `app/mais.js`. É isso que faz aparecer o aviso e o número no sino. `testes/t_nov.js` falha se uma ferramenta nova do menu não tiver entrada.
+
 ## Ver no computador
 
 ```bash
