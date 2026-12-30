@@ -7,7 +7,7 @@ window.liga=async(cfg,ensaio)=>{
   if(ensaio){connectAuthEmulator(A,'http://127.0.0.1:9099',{disableWarnings:true});connectFirestoreEmulator(D,'127.0.0.1',8085)}
   A.languageCode='pt-PT';
   await A.authStateReady();
-  const P=u=>doc(D,'pessoas',u),L=u=>collection(D,'pessoas',u,'dados');
+  const P=u=>doc(D,'pessoas',u),L=u=>collection(D,'pessoas',u,'dados'),O=collection(D,'opinioes');
   return{
     eu:()=>A.currentUser&&{uid:A.currentUser.uid,email:A.currentUser.email},
     cria:async(e,p)=>{const c=await createUserWithEmailAndPassword(A,e,p);sendEmailVerification(c.user).catch(()=>{});return c.user.uid},
@@ -21,6 +21,11 @@ window.liga=async(cfg,ensaio)=>{
     // Lê, junta e grava num só passo, para dois aparelhos não se apagarem um ao outro
     grava:(u,id,junta)=>runTransaction(D,async tx=>{const r=doc(L(u),id),s=await tx.get(r),j=junta(s.exists()?s.data().j:null);if(j!=null)tx.set(r,{j,t:serverTimestamp()})}),
     confirma:p=>reauthenticateWithCredential(A.currentUser,EmailAuthProvider.credential(A.currentUser.email,p)),
+    // Até 100 por pessoa: o número faz parte do nome e não se pode escrever por cima
+    opina:async(u,o)=>{let n=Math.floor(Math.random()*100);for(let i=0;;i++,n=(n+37)%100)try{return await setDoc(doc(O,u+'_'+n),{u,...o,t:serverTimestamp()})}catch(e){if(i>2||!/permission/.test(e.code))throw e}},
+    // Só quem gere o site consegue ler todas
+    opinioes:async()=>(await getDocs(O)).docs.map(d=>({id:d.id,...d.data(),t:d.data().t?.toMillis()||0})).sort((a,b)=>b.t-a.t),
+    tiraop:id=>deleteDoc(doc(O,id)),
     // A ficha sai primeiro: a partir daí nenhum aparelho consegue voltar a gravar
-    apaga:async u=>{await deleteDoc(P(u));for(const d of(await getDocs(L(u))).docs)await deleteDoc(d.ref);await deleteUser(A.currentUser)}
+    apaga:async u=>{await deleteDoc(P(u));try{for(const d of(await getDocs(query(O,where('u','==',u)))).docs)await deleteDoc(d.ref)}catch(e){if(!/permission/.test(e.code))throw e}for(const d of(await getDocs(L(u))).docs)await deleteDoc(d.ref);await deleteUser(A.currentUser)}
   }};

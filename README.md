@@ -35,6 +35,14 @@ O Netlify lê este repositório e atualiza o site a cada mudança em `main` (Pub
 
 O GitHub Pages, se for usado, pode servir a raiz (`/`, que encaminha para `docs/`) ou a pasta `/docs`. Os dados de cada pessoa ficam só no seu dispositivo. O site não inclui o catálogo completo nem as partes que precisam do Claude. As letras Figtree e Gabarito têm licença OFL.
 
+## Sem internet
+
+`site/sw.js` guarda o site no telemóvel. `fazer.py` preenche a lista de ficheiros e uma versão que muda com o conteúdo. Um ficheiro novo de que a app precise tem de entrar na lista `G` de `fazer.py`.
+
+## Opiniões
+
+Ficam na coleção `opinioes` do Firestore. Só o email indicado em `firestore.rules`, depois de confirmado, as lê todas. Ao mudar as regras, é preciso publicá-las também na consola do Firebase.
+
 ## Contas do site
 
 Em `site/conta/`: `conta.js` (ecrãs e sincronização), `nuvem.src.js` (ligação ao Firebase, compilada para `nuvem.js`), `firestore.rules` (cada pessoa só acede ao que é seu) e `config.js`. Enquanto `FB` for `null`, o site funciona sem contas. A configuração web do Firebase é pública por natureza; chaves de administração nunca entram aqui.

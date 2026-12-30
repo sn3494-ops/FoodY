@@ -1,5 +1,5 @@
 # Cria docs/ (o site público, servido pelo GitHub Pages) a partir de app/. Correr depois de cada mudança: python3 site/fazer.py
-import re,shutil,pathlib,json
+import re,shutil,pathlib,json,hashlib
 R=pathlib.Path(__file__).resolve().parent.parent;A,D,S=R/'app',R/'docs',R/'site'
 D.mkdir(exist_ok=True)
 # catalogo.json fica de fora: o site só usa os preços dos ingredientes das receitas
@@ -30,4 +30,8 @@ r('<script src="mais.js"></script>','<script src="mais.js"></script>\n<script sr
 (D/'index.html').write_text(h)
 (D/'manifest.webmanifest').write_text(json.dumps(dict(name='Ementa da semana',short_name='Ementa',lang='pt-PT',start_url='./',scope='./',display='standalone',background_color='#ffd42e',theme_color='#ffd42e',icons=[dict(src='icone-192.png',sizes='192x192',type='image/png'),dict(src='icone.png',sizes='512x512',type='image/png',purpose='any maskable')]),ensure_ascii=False,indent=1)+'\n')
 (D/'.nojekyll').write_text('')
+# Cópia para abrir sem internet. A versão muda com o conteúdo dos ficheiros.
+G=['index.html','app.js','mais.js','dados.js','dados2.js','nutri.js','prices.json','conta.js','config.js','nuvem.js','figtree.woff2','gabarito.woff2','icone.png','icone-192.png','manifest.webmanifest']
+w=(S/'sw.js').read_text();x=hashlib.sha256(w.encode()+b''.join((D/g).read_bytes() for g in G)).hexdigest()[:12]
+(D/'sw.js').write_text(w.replace('VERSAO_',x).replace('[/*FICHEIROS*/]',json.dumps(['./']+G[1:])))
 print('docs/',sum(f.stat().st_size for f in D.iterdir())//1024,'KB')

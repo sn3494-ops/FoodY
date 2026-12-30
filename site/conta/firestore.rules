@@ -2,6 +2,22 @@ rules_version = '2';
 // Cada pessoa só lê e escreve o que é seu. Tudo o resto está fechado.
 service cloud.firestore {
   match /databases/{db}/documents {
+    // Opiniões: cada pessoa envia as suas; só quem gere o site as lê todas.
+    match /opinioes/{id} {
+      function gere() { return request.auth != null && request.auth.token.email == 'sn3.494@gmail.com' && request.auth.token.email_verified == true; }
+      function minha() { return request.auth != null && resource.data.u == request.auth.uid; }
+      allow read, delete: if gere() || minha();
+      allow create: if request.auth != null
+        && id.matches(request.auth.uid + '_[0-9]{1,2}')
+        && request.resource.data.keys().hasOnly(['u', 'k', 'x', 'e', 't'])
+        && request.resource.data.u == request.auth.uid
+        && request.resource.data.k in ['falha', 'falta', 'gosto', 'outra']
+        && request.resource.data.x is string
+        && request.resource.data.x.size() > 2 && request.resource.data.x.size() <= 1000
+        && (request.resource.data.e == '' || request.resource.data.e == request.auth.token.email)
+        && request.resource.data.t == request.time
+        && exists(/databases/$(db)/documents/pessoas/$(request.auth.uid));
+    }
     match /pessoas/{uid} {
       function eu() { return request.auth != null && request.auth.uid == uid; }
       // Ficha criada quando a pessoa aceita as condições. Sem ela não se guarda nada.
