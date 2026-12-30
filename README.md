@@ -27,7 +27,7 @@ Depois abre http://localhost:8123. Fora do Claude, os dados ficam só no navegad
 
 https://sn3494-ops.github.io/FoodY/
 
-Para ligar: Settings, Pages, "Deploy from a branch", ramo `main`, pasta `/docs`. Os dados de cada pessoa ficam só no seu dispositivo. O site não inclui o catálogo completo nem as partes que precisam do Claude. As letras Figtree e Gabarito têm licença OFL.
+O Pages pode servir a raiz (`/`, que encaminha para `docs/`) ou a pasta `/docs`. Os dados de cada pessoa ficam só no seu dispositivo. O site não inclui o catálogo completo nem as partes que precisam do Claude. As letras Figtree e Gabarito têm licença OFL.
 
 ## Testes
 
