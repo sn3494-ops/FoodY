@@ -1,0 +1,12 @@
+// Simula o Claude: base de dados com coleções, utilizador, IA, calendário, voz, ficheiros e fotografias
+module.exports=(o={})=>`(()=>{const O=${JSON.stringify({uid:'u_a',...o})};const L=window.__lis=[];const snap=d=>({id:d.path.split('/').pop(),exists:d.data!=null,metadata:{fromCache:false},data:()=>d.data});
+const get=p=>window.__dbget(p);window.__notify=async path=>{for(const l of L){if(l.t=='d'&&l.p==path){const d=await get(path);l.f(snap({path,data:d}))}if(l.t=='c'&&path.split('/').slice(0,-1).join('/')==l.p){const a=await window.__dblist(l.p);l.f({docs:a.map(snap),metadata:{fromCache:false}})}}};
+const doc=p=>({set:async d=>{await window.__dbset(p,JSON.parse(JSON.stringify(d)),O.uid)},delete:async()=>window.__dbset(p,null,O.uid),onSnapshot:(f,e)=>{L.push({t:'d',p,f});get(p).then(d=>f(snap({path:p,data:d})));return()=>{}}});
+const col=p=>({doc:i=>doc(p+'/'+i),onSnapshot:(f,e)=>{L.push({t:'c',p,f});window.__dblist(p).then(a=>f({docs:a.map(snap),metadata:{fromCache:false}}));return()=>{}}});
+const err=c=>Object.assign(new Error(c),{code:c});window.__said=[];window.__ai=[];window.__saved=[];
+const caps={db:{doc,collection:col},user:{id:async()=>O.uid,isOwner:async()=>O.uid=='u_a',profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:i=='u_b'?'Rita Silva':'Dono X'}]))},
+sample:Object.assign(async()=>'',{limits:async()=>({images:true,webSearch:true}),json:async(p,x)=>{window.__ai.push(p);return window.__aiR?window.__aiR(p,x):{}}}),
+tts:{speak:async(t,x)=>{if(x.language!='pt-BR')throw err('unsupported_language');window.__said.push(t)},stop(){}},downloads:{save:async x=>{window.__saved.push(x);return{}}},assets:{upload:async b=>({id:'as_'+b.size,url:'/_blob/x'}),delete:async()=>{}},
+mcp:{callTool:async(s,t,i)=>{window.__mcp=[s,t,i];return{payload:window.__cal||{accounts:[]}}}}};
+window.claude={use:async n=>O.off?.includes(n)?null:caps[n]||null}})()`;
+module.exports.db=async(pages)=>{const M=new Map;return{M,add:async p=>{await p.exposeFunction('__dbget',k=>M.get(k)??null);await p.exposeFunction('__dblist',k=>[...M].filter(([x])=>x.split('/').slice(0,-1).join('/')==k).map(([path,data])=>({path,data})));await p.exposeFunction('__dbset',async(k,d,u)=>{if(k.startsWith('data/users/')&&!k.startsWith('data/users/'+u+'/'))throw new Error('privado');if(d&&JSON.stringify(d).length>262144)throw new Error('grande');d==null?M.delete(k):M.set(k,d);for(const q of pages)q.evaluate(k=>window.__notify?.(k),k).catch(()=>{})})}}};

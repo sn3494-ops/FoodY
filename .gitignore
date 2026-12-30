@@ -1,0 +1,18 @@
+# dados pessoais e ficheiros gerados
+widget/data.json
+widget/preview.json
+widget/index.html
+widget/replies.json
+widget/*.svg
+widget/kept/
+widget/.rounds.json
+precos/web/
+precos/*_manha.json
+testes/*.png
+!testes/0.png
+testes/shots/
+testes/*.out
+testes/vis/
+.env*
+node_modules/
+__pycache__/

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<title>50 ideias para a Ementa</title>
+<meta name="claude:search" content="Lista de 50 ideias para evoluir a aplicação de refeições e compras Ementa da semana. Cada ideia explica o porquê, o ganho, como funciona, mais usos e a razão para recusar. A pessoa aprova, deixa em dúvida ou recusa, e escreve notas. Visual amarelo e verde-escuro com um quadro de 50 quadrados. Também: roteiro, backlog, votação de funcionalidades.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d211a);--ink:light-dark(#12382b,#f1f5e6);--soft:light-dark(#50695e,#a9bfb1);--line:light-dark(#dbe3d8,#28473a);--hero:light-dark(#ffd42e,#174635);--card:light-dark(#f3f6ec,#15332a);--red:light-dark(#b82c1a,#ff9080);--btn:light-dark(#12382b,#ffd42e);--on:light-dark(#fff,#12382b);--ok:light-dark(#23763a,#7fd08f);--okon:light-dark(#fff,#0d211a);--cell:light-dark(#fff,#0d211a);--may:light-dark(#8a5a00,#f0c060)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:12px;padding:8px 14px;font-weight:600;background:var(--card)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:900px;margin:auto;padding:0 16px}
+header{background:var(--hero);padding:26px 0 24px}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+h1{font-size:clamp(32px,8vw,48px)}
+header p{margin:10px 0 0;max-width:44ch}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+#grid a{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:var(--cell);color:var(--ink);font-weight:700;font-size:13px;text-decoration:none}
+#grid a.s{background:var(--ok);color:var(--okon)}#grid a.t{background:var(--may);color:var(--okon)}#grid a.n{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink);text-decoration:line-through}
+#sum{font-weight:700;margin-top:12px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+nav button{flex:none}
+[aria-pressed=true]{background:var(--btn);color:var(--on)}
+h2{font-size:26px;margin:36px 0 4px}
+article{border-top:1px solid var(--line);padding:18px 0}
+h2+article{border:0}
+article h3{font-size:21px}
+article h3 span{color:var(--soft);margin-inline-end:6px}
+.lead{margin:6px 0 8px;font-size:17px}
+.gain{margin:0 0 8px}
+.meta{margin:0;color:var(--soft);font-size:14px}.meta b{color:var(--red)}
+details{margin:6px 0 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+dl{margin:0 0 8px;display:grid;gap:12px}
+dt{font-weight:700}dd{margin:2px 0 0;max-width:68ch}dd ul{margin:0;padding-inline-start:20px}
+.no{background:var(--card);border-radius:12px;padding:12px 14px}
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.dec button{padding:8px 4px}
+.dec [data-v=s][aria-pressed=true]{background:var(--ok);color:var(--okon)}.dec [data-v=t][aria-pressed=true]{background:var(--may);color:var(--okon)}.dec [data-v=n][aria-pressed=true]{background:var(--ink);color:var(--bg)}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+textarea{width:100%;min-height:52px;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);resize:vertical}
+footer{background:var(--hero);margin-top:36px;padding:28px 0 40px}
+footer h2{margin:0}footer button{background:var(--btn);color:var(--on);margin-top:6px}
+#st{margin:10px 0 0}#txt{margin-top:12px;min-height:200px}
+[hidden]{display:none!important}
+@media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style></head><body>
+<header><div class="in"><div><h1>50 ideias para a Ementa</h1><p>Aprova só o que te faz falta. Cada ideia traz também a razão para a recusares.</p><p id="sum" role="status">50 por decidir</p></div><div id="grid" aria-label="As 50 ideias"></div></div></header>
+<nav aria-label="Filtrar ideias"><div class="in" id="fil"></div></nav>
+<main class="in">
+<p class="meta" style="margin-top:16px">Pequeno: cabe numa ronda de trabalho. Médio: várias rondas e mais testes. Grande: muda a base da app.</p>
+<div id="list"></div><p id="none" hidden>Não há ideias neste filtro.</p></main>
+<footer><div class="in"><h2>Quando terminares</h2><p>Volta à conversa e diz “já decidi”. Eu leio as tuas escolhas aqui. Também podes copiar o resumo e colá-lo lá.</p><button id="cp">Copiar as minhas decisões</button><p id="st" role="status"></p><textarea id="txt" hidden readonly aria-label="Resumo das decisões"></textarea></div></footer>
+<script src="ideias.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),EF={P:'Pequeno',M:'Médio',G:'Grande'},RC={1:'Eu fazia já',2:'Eu deixava para depois',3:'Só se precisares mesmo'},VT={s:'Aprovada',t:'Em dúvida',n:'Recusada'},LS='ideias-v1';
+let D={},F='todas',db=null,tm={};
+try{D=JSON.parse(localStorage.getItem(LS))||{}}catch{}
+const keep=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch{}};
+const FT=[['todas','Todas'],['r1','As que eu fazia já'],['x','Por decidir'],['s','Aprovadas'],['t','Em dúvida'],...GRUPOS.map((g,i)=>['g'+i,g])];
+$('fil').innerHTML=FT.map(([k,n])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${k==F}">${n}</button>`).join('');
+$('grid').innerHTML=IDEIAS.map(x=>`<a href="#i${x.n}" data-n="${x.n}">${x.n}</a>`).join('');
+$('list').innerHTML=GRUPOS.map((g,i)=>`<section data-g="${i}"><h2>${g}</h2>${IDEIAS.filter(x=>x.g==i).map(x=>`<article id="i${x.n}"><h3><span>${x.n}</span>${esc(x.t)}</h3><p class="lead">${esc(x.s)}</p><p class="gain"><b>O que ganhas:</b> ${esc(x.v)}</p><p class="meta">${x.r==1?`<b>${RC[1]}</b>`:RC[x.r]}. Esforço: ${EF[x.e].toLowerCase()}.${x.d?' Melhor com a ideia '+x.d.join(' e ')+'.':''}</p>
+<details><summary>Ver a ideia a fundo</summary><dl><div><dt>Porque sugiro</dt><dd>${esc(x.w)}</dd></div><div><dt>Como funcionaria</dt><dd>${esc(x.h)}</dd></div><div><dt>Mais usos</dt><dd><ul>${x.u.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></dd></div><div class="no"><dt>Razão para recusar</dt><dd>${esc(x.x)}</dd></div></dl></details>
+<div class="dec" role="group" aria-label="Decisão sobre a ideia ${x.n}">${[['s','Aprovar'],['t','Em dúvida'],['n','Recusar']].map(([v,t])=>`<button data-n="${x.n}" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div>
+<div id="nb${x.n}" hidden><label for="n${x.n}">Condição ou nota (opcional)</label><textarea id="n${x.n}" data-n="${x.n}" maxlength="600"></textarea></div></article>`).join('')}</section>`).join('');
+const show=x=>{const v=D[x.n]?.v||'';return F=='todas'||(F=='r1'?x.r==1:F=='x'?!v:F[0]=='g'?x.g==F[1]:v==F)};
+const paint=()=>{const c={s:0,t:0,n:0};for(const x of IDEIAS){const o=D[x.n]||{},v=o.v||'';if(v)c[v]++;const a=$('grid').children[x.n-1];a.className=v;a.setAttribute('aria-label',`Ideia ${x.n}, ${x.t}. ${VT[v]||'Por decidir'}`);for(const b of $('i'+x.n).querySelectorAll('.dec button'))b.setAttribute('aria-pressed',b.dataset.v==v);const t=$('n'+x.n);if(document.activeElement!=t)t.value=o.o||'';$('nb'+x.n).hidden=!v&&!o.o}
+const r=50-c.s-c.t-c.n;$('sum').textContent=[c.s&&c.s+(c.s==1?' aprovada':' aprovadas'),c.t&&c.t+' em dúvida',c.n&&c.n+(c.n==1?' recusada':' recusadas'),r?r+' por decidir':'Está tudo decidido'].filter(Boolean).join(', ')};
+const filter=()=>{let k=0;for(const x of IDEIAS){const y=show(x);$('i'+x.n).hidden=!y;k+=y}for(const s of document.querySelectorAll('section'))s.hidden=![...s.querySelectorAll('article')].some(a=>!a.hidden);$('none').hidden=k>0;for(const b of $('fil').children)b.setAttribute('aria-pressed',b.dataset.f==F)};
+const save=n=>{D[n]={...D[n],t:Date.now()};keep();send(n)};
+const send=n=>{clearTimeout(tm[n]);if(!db)return;tm[n]=setTimeout(async()=>{const o=D[n];try{await db.doc('decisoes/i'+n).set({n:+n,ideia:IDEIAS[n-1].t,v:o.v||'',o:o.o||'',t:o.t});if($('st').dataset.e){$('st').textContent='';delete $('st').dataset.e}}catch{$('st').dataset.e=1;$('st').textContent='Não consegui guardar na tua conta. As decisões estão neste dispositivo: usa o botão de copiar.'}},500)};
+document.addEventListener('click',e=>{const a=e.target.closest('#grid a');if(a){if($('i'+a.dataset.n).hidden){F='todas';filter()}e.preventDefault();$('i'+a.dataset.n).scrollIntoView();return}
+const f=e.target.closest('[data-f]');if(f){F=f.dataset.f;filter();f.scrollIntoView({inline:'center',block:'nearest'});const y=document.querySelector('main').getBoundingClientRect().top+scrollY-66;if(scrollY>y)scrollTo(0,y);return}
+const b=e.target.closest('.dec button');if(b){const n=b.dataset.n;D[n]={...D[n],v:D[n]?.v==b.dataset.v?'':b.dataset.v};save(n);paint()}});
+document.addEventListener('input',e=>{const n=e.target.dataset.n;if(n){D[n]={...D[n],o:e.target.value};save(n)}});
+$('cp').onclick=async()=>{const T=v=>IDEIAS.filter(x=>(D[x.n]?.v||'')==v),t=[['s','APROVADAS'],['t','EM DÚVIDA'],['n','RECUSADAS'],['','POR DECIDIR']].map(([v,h])=>{const l=T(v);return l.length?h+'\n'+(v?l.map(x=>`${x.n}. ${x.t}${D[x.n].o?' (nota: '+D[x.n].o+')':''}`).join('\n'):l.map(x=>x.n).join(', ')):''}).filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);$('st').textContent='Copiado. Cola-o na conversa.'}catch{$('txt').hidden=false;$('txt').value=t;$('txt').select();$('st').textContent='Copia o texto abaixo.'}};
+paint();filter();if(/^#i\d+$/.test(location.hash))$(location.hash.slice(1))?.scrollIntoView();
+(async()=>{try{db=await window.claude?.use('db');if(!db)return;db.collection('decisoes').onSnapshot(s=>{if(s.metadata?.fromCache)return;const seen={};for(const d of s.docs){const o=d.data(),n=+o.n;if(!(n>=1&&n<=50))continue;seen[n]=o.t;if(!D[n]||(+o.t||0)>(D[n].t||0))D[n]={v:VT[o.v]?o.v:'',o:String(o.o||''),t:+o.t||0}}keep();paint();for(const n in D)if((D[n].t||0)>(seen[n]||0))send(n)},()=>{})}catch{}})();
+}
+</script></body></html>

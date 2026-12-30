@@ -1,0 +1,15 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();setTimeout(()=>process.exit(1),45000);const p=await(await b.newContext({viewport:{width:360,height:780}})).newPage();p.setDefaultTimeout(5000);let bad=0;p.on('pageerror',e=>{bad++;console.log('ERRO',e.stack.slice(0,300))});const ok=(n,c)=>{if(!c)bad++;console.log(c?'ok':'FALHA',n)};
+await p.goto('http://localhost:8123/');await p.waitForTimeout(900);await p.click('nav [data-v=semana]');await p.click('[data-a=wk][data-v="7"]');await p.click('[data-a=fill]');
+const maus=()=>p.evaluate(()=>Object.keys(S).filter(k=>k[0]=='p'&&S[k].v).map(k=>recipes().get(S[k].v)).filter(r=>r&&!allowed(r)).length),v=k=>p.evaluate(k=>val(k),k),total=()=>p.evaluate(()=>Object.keys(S).filter(k=>k[0]=='p'&&S[k].v).length);const t0=await total();
+await p.click('[data-a=weekm]');await p.click('#sheet [data-a=noS]');await p.click('.gts [data-v=peixe]');await p.click('.gts [data-v=ovos]');await p.click('[data-a=gok]');ok('tipos guardados',(await v('s:tip')).join()=='peixe,ovos');ok('ementa sem peixe nem ovos',await maus()==0);ok('mesmas refeições',await total()==t0);
+await p.click('[data-a=weekm]');await p.click('#sheet [data-a=redo]');ok('semana refeita respeita',await maus()==0);
+await p.evaluate(()=>noS());ok('escolhas lembradas',await p.locator('.gts [aria-pressed=true]').count()==2);await p.click('.gts [data-v=peixe]');await p.click('[data-a=gok]');ok('voltar a gostar',(await v('s:tip')).join()=='ovos');
+await p.evaluate(()=>noS('i'));await p.fill('#gq','<b>x</b>y');await p.click('[data-a=gmais]');ok('texto seguro',await p.locator('#gz b').count()==0);await p.click('.fc');ok('cancelar não guarda',!(await v('s:avoid')));
+await p.evaluate(()=>noS('i'));await p.fill('#gq','kiwi');await p.locator('#gz .gc').first().click();await p.keyboard.press('Escape');await p.waitForTimeout(100);ok('fechar com Escape não guarda',!(await v('s:avoid')));
+// pela receita
+const s=p.locator('#days .slot',{hasText:/Almoço|Jantar/}).first();await s.click();const o=await p.innerText('#sheet h2');await p.click('[data-a=nodish]');ok('prato retirado',(await v('s:nod')).length==1);await p.evaluate(()=>noS('p'));ok('prato na lista',(await p.innerText('.gp[aria-pressed=true]')).trim().length>3);await p.click('.gp[aria-pressed=true]');await p.click('[data-a=gok]');ok('prato de volta',!(await v('s:nod')));
+await s.click();await p.locator('#sheet .ing').first().click();await p.click('#ff [data-a=no]');ok('ingrediente pela receita',!!(await v('s:avoid')));
+await p.evaluate(()=>noS('i'));const a=await p.evaluate(()=>[...document.querySelectorAll('#sheet button')].filter(b=>b.offsetParent&&b.offsetHeight<40).map(b=>b.innerText));ok('alvos de toque '+a,!a.length);
+// tudo retirado
+await p.evaluate(()=>{ACT.gt('t');document.querySelectorAll('.gts button').forEach(b=>b.click())});ok('aviso de poucas receitas',/Poucas/.test(await p.innerText('#gn')));await p.click('[data-a=gok]');await p.waitForTimeout(300);console.log(await p.innerText('#toast'));
+ok('largura',await p.evaluate(()=>document.documentElement.scrollWidth)<=360);console.log(bad,'falhas');process.exit(bad?1:0)})()

@@ -1,0 +1,10 @@
+// pesquisa simulada, sincronização, bloqueio de dados maliciosos e regras do planeador
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await(await b.newContext({viewport:{width:360,height:780}})).newPage();const E=[];p.on('pageerror',e=>E.push(e.message));
+await p.addInitScript(()=>{const f=async()=>{};f.limits=async()=>({webSearch:true});f.json=async t=>{window._p=t;return[{i:0,produto:'<img src=x onerror=window.X=1>',preco:2,embalagem:'1 kg',url:'https://www.lidl.pt/x'},{i:1,produto:'mau',preco:1,embalagem:'1 kg',url:'https://evil.pt/x'}]};window.claude={use:async n=>n=='sample'?f:null}});
+await p.goto('http://localhost:8123/index.html');await p.waitForTimeout(900);
+const T=t=>p.click(`nav [data-v=${t}]`);await T('semana');await p.click('[data-a=wk][data-v="7"]');
+for(const[d,al,pr]of[['','',''],['veg','lac','prot'],['pesc','glu','barato'],['','ovo','rapido']]){await p.evaluate(()=>ACT.settings());await p.selectOption('#diet',d);for(const k of['glu','lac','ovo'])await p.setChecked('#al'+k,k==al);await p.selectOption('#prio',pr);await p.evaluate(()=>put({'s:conf':{as:'rm',js:'rm'}}));await p.click('[data-a=close]');await p.click('[data-a=weekm]');await p.click('[data-a=redo]');await p.waitForTimeout(80);
+const r=await p.evaluate(()=>[document.querySelector('.figs').innerText.replace(/\n/g,' '),[...document.querySelectorAll('.plan div')].map(x=>x.innerText.split('\n')[0]).join(' '),document.querySelector('#toast').innerText]);console.log(d||'tudo',al,pr,'|',...r)}
+await T('precos');await p.click('[data-a=store][data-v=lidl]');await p.click('[data-a=search]');await p.waitForTimeout(400);console.log('injeção',await p.evaluate(()=>[window.X,localStorage.getItem('ementa-v1').includes('evil')]));
+await p.click('[data-a=seg][data-v=c]');for(const q of['tofu','café','papel higiénico','arroz agulha','<b>']){const t=Date.now();await p.fill('#cq',q);await p.waitForTimeout(30);console.log(q,Date.now()-t,'ms',(await p.innerText('#cres')).replace(/\n/g,' ').slice(0,170))}
+console.log(E);await b.close()})()
