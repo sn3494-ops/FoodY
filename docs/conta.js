@@ -72,5 +72,8 @@ $('start').insertAdjacentHTML('beforeend',' <button class="alt" data-a="conta" d
 let vi=Date.now();document.addEventListener('visibilitychange',()=>{if(!P)return;if(document.hidden){if(Object.keys(P.d).length)sinc()}else if(Date.now()-vi>6e4){vi=Date.now();sinc()}});
 addEventListener('online',()=>sinc());
 addEventListener('storage',e=>{if(e.key!=LC)return;let o=null;try{o=JSON.parse(e.newValue)}catch{}if(o?.u!=P?.u){ger++;clearTimeout(tm);P=null;location.reload()}});
+// Ao abrir sem sessão iniciada, convida a entrar. Quem tem de voltar a entrar vai direto ao formulário.
+const convite=()=>{ctx={};show(`${topo('Entra na tua conta')}<p>Guarda o teu histórico e abre-o em qualquer aparelho.</p><div class="cvt"><button class="main" data-a="conta" data-v="entrar">Entrar</button><button class="alt" data-a="conta" data-v="criar">Criar conta</button><button class="alt" data-a="close">Continuar sem conta</button></div>${nota('Sem conta, os dados ficam só neste telemóvel.')}`)};
 draw();sinc();
+if(!P)convite();else if(P.f)conta();
 })();

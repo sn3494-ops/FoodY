@@ -18,7 +18,7 @@ await B.evaluate(()=>ACT.sincr());ok('B recebe de A',await W(B,()=>val('s:goal')
 await Promise.all([A.evaluate(()=>put({'x:aa':{n:'pão'}})),B.evaluate(()=>put({'x:bb':{n:'leite'}}))]);await A.waitForTimeout(3600);await fim(A);await fim(B);await Promise.all([A,B].map(p=>p.evaluate(()=>ACT.sincr())));ok('mudanças simultâneas',await W(A,()=>val('x:aa')&&val('x:bb'))&&await W(B,()=>val('x:aa')&&val('x:bb')));
 // Sem internet
 await B.c.setOffline(true);await B.evaluate(()=>put({'x:cc':{n:'sal'}}));await B.waitForTimeout(3600);ok('fica por guardar',await B.evaluate(()=>Object.keys(JSON.parse(localStorage['ementa-conta']).d).length>0&&!!val('x:cc')));await B.evaluate(()=>ACT.sair());await B.waitForTimeout(500);ok('avisa antes de sair',/perdes o que falta/.test(await B.innerText('#sheet')));await B.screenshot({path:'vis/ct3.png'});await B.c.setOffline(false);ok('guarda quando volta',await fim(B));
-await B.reload();await B.waitForTimeout(300);ok('continua depois de reabrir',await fim(B)&&await B.evaluate(()=>!!val('x:cc')));
+await B.reload();await B.waitForTimeout(300);ok('com sessão, sem pop-up',!await B.evaluate(()=>$('dlg').open));ok('continua depois de reabrir',await fim(B)&&await B.evaluate(()=>!!val('x:cc')));
 // Sair e entrar outra pessoa no mesmo telemóvel
 await B.evaluate(()=>{close();ACT.sair()});await W(B,()=>!localStorage['ementa-conta']);await B.waitForTimeout(900);ok('sair limpa o telemóvel',await B.evaluate(()=>!Object.keys(S).length));
 await entra(B,'b'+M,PW,true);await fim(B);await B.evaluate(()=>ACT.sincr());await B.waitForTimeout(500);ok('outra pessoa não vê nada',await B.evaluate(()=>!val('y:'+today())&&!val('x:aa')));
