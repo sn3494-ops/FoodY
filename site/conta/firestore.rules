@@ -1,0 +1,25 @@
+rules_version = '2';
+// Cada pessoa só lê e escreve o que é seu. Tudo o resto está fechado.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /pessoas/{uid} {
+      function eu() { return request.auth != null && request.auth.uid == uid; }
+      // Ficha criada quando a pessoa aceita as condições. Sem ela não se guarda nada.
+      allow get, delete: if eu();
+      allow create, update: if eu()
+        && request.resource.data.keys().hasOnly(['versao', 'aceite'])
+        && request.resource.data.versao is int
+        && request.resource.data.aceite == request.time;
+      match /dados/{doc} {
+        allow read, delete: if eu();
+        allow create, update: if eu()
+          && doc.matches('main|m20[2-4][0-9]-[01][0-9]')
+          && request.resource.data.keys().hasOnly(['j', 't'])
+          && request.resource.data.j is string
+          && request.resource.data.j.size() < 900000
+          && request.resource.data.t == request.time
+          && exists(/databases/$(db)/documents/pessoas/$(uid));
+      }
+    }
+  }
+}

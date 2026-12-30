@@ -3,7 +3,7 @@
 <title>Ementa da semana</title>
 <meta name="description" content="Planeia as refeições da semana, controla as calorias e compara o preço das compras nos hipermercados portugueses.">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffd42e" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#174635" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-title" content="Ementa">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone.png">
@@ -240,7 +240,8 @@ input,select,textarea{border-radius:16px}
 .meal .tr{flex:1;font-size:15px;margin:6px 0 0;padding:4px 14px;background:light-dark(#ffffffb0,#ffffff14)}.meal .row>.tr+.slot.no{flex:1}
 .day .row>.tr{width:44px;margin-right:-10px;padding:0;color:var(--soft);background:none}
 @media(prefers-reduced-motion:no-preference){.nova .slot[data-a=open]{animation:entra .32s ease-out}.nova .tr svg{animation:roda .4s ease-out}@keyframes entra{from{opacity:0;transform:translateX(14px)}}@keyframes roda{from{transform:rotate(-180deg)}}}
-.segs[hidden]{display:none}
+.hd{border-bottom:1px solid var(--line)}.hd summary{justify-content:space-between;gap:12px}.hd em{font-style:normal;font-weight:400;font-variant-numeric:tabular-nums}.hd p{margin:0 0 10px}.hd p b{display:block;font-size:14px}
+.segs[hidden]{display:none}.csg{margin:12px 0}.cerr{color:var(--red);font-weight:600;margin:10px 0 0}.cerr:empty{display:none}
 </style></head><body>
 <claude-header><strong>Ementa</strong><button id="tim" data-a="stoptim" hidden aria-label="Parar temporizador"></button><button id="cfg" data-a="mais" data-i="mais">Mais</button></claude-header>
 <main>
@@ -270,4 +271,6 @@ input,select,textarea{border-radius:16px}
 <script src="dados2.js"></script>
 <script src="app.js"></script>
 <script src="mais.js"></script>
+<script src="config.js"></script>
+<script src="conta.js"></script>
 </body></html>
