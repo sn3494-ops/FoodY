@@ -9,6 +9,8 @@ Aplicação de refeições e compras para o dia a dia, em português de Portugal
   - `dados.js`, `dados2.js`, `nutri.js`: receitas e valores nutricionais. Fibra, sal, açúcar e gordura saturada são aproximados.
   - `prices.json` e `catalogo.json`: preços por loja, com data de leitura.
 - `widget/`: widget "Ementa de hoje" para iPhone.
+- `docs/`: o site público, servido pelo GitHub Pages. É gerado: não editar à mão.
+- `site/`: o que gera `docs/`. Correr `python3 site/fazer.py` depois de cada mudança em `app/`.
 - `ideias/`: página com 50 ideias para evoluir a aplicação.
 - `precos/`: scripts de leitura e comparação de preços. Correm a partir desta pasta e guardam as páginas em `precos/web/`, que não vai para o repositório.
 - `testes/`: testes com Playwright.
@@ -20,6 +22,12 @@ cd app && python3 -m http.server 8123
 ```
 
 Depois abre http://localhost:8123. Fora do Claude, os dados ficam só no navegador, e não funcionam as partes que usam o Claude (fotografias, perguntas, sincronização e calendário).
+
+## Site público
+
+https://sn3494-ops.github.io/FoodY/
+
+Para ligar: Settings, Pages, "Deploy from a branch", ramo `main`, pasta `/docs`. Os dados de cada pessoa ficam só no seu dispositivo. O site não inclui o catálogo completo nem as partes que precisam do Claude. As letras Figtree e Gabarito têm licença OFL.
 
 ## Testes
 

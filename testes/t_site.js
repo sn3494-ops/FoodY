@@ -1,0 +1,14 @@
+// site público (docs/): servir em 8124
+const{chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();setTimeout(()=>process.exit(1),55000);let bad=0;const ok=(n,c)=>{if(!c)bad++;console.log(c?'ok':'FALHA',n)};
+for(const dk of['light','dark']){const p=await(await b.newContext({...devices['iPhone 14'],colorScheme:dk,locale:'pt-PT',timezoneId:'Europe/Lisbon'})).newPage();p.setDefaultTimeout(5000);const fora=[];p.on('pageerror',e=>{bad++;console.log('ERRO',e.stack.slice(0,300))});p.on('console',m=>{if(m.type()=='error'){bad++;console.log('consola',m.text().slice(0,250))}});p.on('request',r=>{const u=r.url();if(!u.startsWith('http://localhost:8124/')&&!/^(data|blob):/.test(u))fora.push(u)});
+await p.goto('http://localhost:8124/');await p.waitForTimeout(1200);await p.screenshot({path:`vis/si_${dk}1.png`});
+ok('letra carregada',await p.evaluate(()=>document.fonts.check('700 20px Gabarito')&&[...document.fonts].some(f=>f.status=='loaded')));
+await p.click('[data-a=sobre]');await p.screenshot({path:`vis/si_${dk}2.png`});await p.click('[data-a=close]');
+await p.click('#cfg');const T=await p.evaluate(()=>[...document.querySelectorAll('.fer button')].map(x=>x.dataset.a));ok('sem partes do Claude',!T.some(x=>['perg','rest','cal','casa'].includes(x))&&T.includes('sobre'));
+const txt=[];for(const k of T)txt.push([k,await p.evaluate(k=>{ACT[k]();return $('sheet').innerText},k)]);ok('sem falar do Claude: '+txt.filter(x=>/Claude|Notion/.test(x[1])).map(x=>x[0]),!txt.some(x=>/Claude|Notion/.test(x[1])));await p.evaluate(()=>close());await p.evaluate(()=>$('dlg').close());
+await p.evaluate(()=>{off=7;fill()});for(const t of['hoje','semana','lista','precos','receitas']){await p.click(`nav [data-v=${t}]`);await p.waitForTimeout(150);const x=await p.innerText('#'+t);ok(t,x.length>150&&!/Claude|undefined|NaN/.test(x));if(t=='precos')await p.screenshot({path:`vis/si_${dk}3.png`})}
+ok('sem catálogo',await p.evaluate(()=>CAT.length==0&&!document.querySelector('.segs').offsetParent));
+await p.reload();await p.waitForTimeout(800);ok('dados guardados',await p.evaluate(()=>Object.keys(S).filter(k=>k[0]=='p').length>20));
+const c=await p.evaluate(()=>{let t;const o=copy;navigator.clipboard.writeText=async x=>{window._c=x};ACT.settings();document.querySelector('[data-a=backup]').click();return new Promise(r=>setTimeout(()=>r(window._c),300))});await p.evaluate(()=>localStorage.clear());const q=await(await b.newContext()).newPage();await q.goto('http://localhost:8124/');await q.waitForTimeout(800);await q.evaluate(()=>ACT.settings());await q.fill('#imp',c);await q.click('[data-a=import]');await q.waitForTimeout(300);ok('repor cópia',await q.evaluate(()=>Object.keys(S).filter(k=>k[0]=='p').length>20));
+ok('nada vai para fora '+fora,!fora.length);ok('largura',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))}
+console.log(bad,'falhas');process.exit(bad?1:0)})()
