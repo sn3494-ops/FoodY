@@ -25,9 +25,11 @@ Depois abre http://localhost:8123. Fora do Claude, os dados ficam só no navegad
 
 ## Site público
 
-https://sn3494-ops.github.io/FoodY/
+https://planfoody.netlify.app/
 
-O Pages pode servir a raiz (`/`, que encaminha para `docs/`) ou a pasta `/docs`. Os dados de cada pessoa ficam só no seu dispositivo. O site não inclui o catálogo completo nem as partes que precisam do Claude. As letras Figtree e Gabarito têm licença OFL.
+O Netlify lê este repositório e atualiza o site a cada mudança em `main` (Publish directory: `docs`, sem Build command).
+
+O GitHub Pages, se for usado, pode servir a raiz (`/`, que encaminha para `docs/`) ou a pasta `/docs`. Os dados de cada pessoa ficam só no seu dispositivo. O site não inclui o catálogo completo nem as partes que precisam do Claude. As letras Figtree e Gabarito têm licença OFL.
 
 ## Testes
 
