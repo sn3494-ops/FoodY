@@ -182,6 +182,7 @@ const rot=()=>{ctx={ed:1};depois=rot;const L=Object.keys(S).filter(k=>k[0]=='f'&
 // ---------- Novidades ----------
 // Cada função nova entra aqui, no topo: [data em segundos (date +%s), ação, separador, título, texto, ferramentas novas em FER, 1 se for só do site]
 const NOV=[
+[1798713691,'vtodas','precos','Comprar em todas as lojas','Escolhe “Todas as lojas” e cada produto conta com o preço mais baixo. A lista fica separada por loja.',[]],
 [1798671259,'loja','lista','Corrigir preços na loja','No modo supermercado, toca no preço e escreve o que está na prateleira. O total acerta logo.',[]],
 [1798671258,'welcome','hoje','Início mais simples','Cinco perguntas, uma de cada vez, e ficas logo com a semana pronta. As dicas aparecem quando fazem falta.',[]],
 [1798666812,'loja','lista','Modo supermercado','Um corredor de cada vez, com letras grandes e o total do carrinho sempre à vista.',['loja']],
@@ -462,7 +463,7 @@ show(`${topo('Mais')}${all?`<button class="alt" data-a="mais">Mostrar só as pri
 
 const sobre=()=>{ctx={};show(`${topo('Sobre e privacidade')}<h3>Os teus dados</h3><p>${CONTA?'Sem conta, ficam só neste dispositivo. Com conta, ficam também guardados na nuvem, para os abrires noutro aparelho. Não há publicidade.':'Ficam só neste dispositivo. Não há contas, nem publicidade, nem recolha de dados. Quem faz o site não vê o que escreves.'} A página está alojada no Netlify, que regista os acessos como qualquer alojamento.</p><p>${CONTA?'Sem conta, se':'Se'} apagares os dados do navegador, perdes tudo. No iPhone, o Safari também os pode apagar se ficares vários dias sem abrir a página. Adiciona-a ao ecrã principal e guarda uma cópia de vez em quando.</p><button class="alt" data-a="backup">Copiar cópia de segurança</button><h3>Pôr no ecrã principal</h3><ol><li>iPhone: no Safari, toca em Partilhar e em “Adicionar ao ecrã principal”.</li><li>Android: no Chrome, abre o menu e toca em “Adicionar ao ecrã principal”.</li></ol>${nota('Faz isto antes de começares: no iPhone, a app do ecrã principal não vê o que guardaste no Safari.')}<h3>Preços</h3><p>São indicativos, lidos nas lojas online na data indicada, e podem ter mudado. Confirma sempre na loja. Este site é independente e não tem ligação ao Continente, Auchan, Pingo Doce, Lidl ou Mercadona.</p><h3>Nutrição</h3><p>Os valores são aproximados e servem só de orientação. Não substituem um nutricionista ou um médico. Com alergias, confirma sempre os rótulos.</p>`)};
 // ---------- Ações ----------
-ICO.welcome=ICO.regras;
+ICO.welcome=ICO.regras;ICO.vtodas=ICO.comp;ACT.vtodas=()=>{};
 Object.assign(ACT,{welcome,dicok:v=>{put({'s:dic':{...val('s:dic'),[tab]:1}});if(v)ACT[v]()},novid,nvx,nvo:v=>{const x=NOV[v];close();go(x[2]);ACT[x[1]]()},mais,sobre,tut,tutfim,histo:v=>histo(v),perfis,perfil:v=>perfil(v),exerc,regras:regrasS,rest,rot,cal,epoca,mes,bases,festas,festa:v=>festa(v),ferias,solto,comp,prote:v=>prote(v||'p'),cupoes,infl,carr,ordem:()=>ordem(),viagem,desp,cong,multi,pt:()=>voltaPt(),regiao:v=>voltaPt(v),lixo,casa,perg,quanto:v=>quanto(+v),versoes:()=>versoes(ctx.id),versao,rapido,rel:()=>rel(),
 apaga:v=>{const o=val(v);put({[v]:null},'Retirado');depois?.()},
 agua:v=>{const k='A:'+iso(plus(new Date(),doff));ctxB=true;put({[k]:Math.max(0,(+val(k)||0)+ +v)||null})},
