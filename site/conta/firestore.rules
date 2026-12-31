@@ -18,6 +18,25 @@ service cloud.firestore {
         && request.resource.data.t == request.time
         && exists(/databases/$(db)/documents/pessoas/$(request.auth.uid));
     }
+    // Preços partilhados: quem tem conta lê todos e escreve um por loja e produto.
+    // O nome do registo é uma impressão digital da conta, da loja e do produto: prova quem o escreveu sem o mostrar.
+    match /precos/{id} {
+      function meu(x) { return request.auth != null && id == hashing.sha256(request.auth.uid + '|' + x.s + '|' + x.k).toHexString().lower(); }
+      allow get: if request.auth != null;
+      allow list: if request.auth != null && request.query.limit <= 500;
+      allow delete: if meu(resource.data);
+      allow create, update: if meu(request.resource.data)
+        && request.resource.data.keys().hasOnly(['s', 'k', 'p', 'q', 'u', 'w', 't'])
+        && request.resource.data.s in ['cont', 'auch', 'merc', 'lidl', 'pd']
+        && request.resource.data.k is string
+        && request.resource.data.k.matches('[a-z0-9 ,.%()-]{2,60}')
+        && request.resource.data.p is number && request.resource.data.p > 0 && request.resource.data.p < 500
+        && request.resource.data.q is number && request.resource.data.q > 0 && request.resource.data.q <= 50000
+        && request.resource.data.u in ['g', 'ml', '']
+        && request.resource.data.w is bool
+        && request.resource.data.t == request.time
+        && exists(/databases/$(db)/documents/pessoas/$(request.auth.uid));
+    }
     match /pessoas/{uid} {
       function eu() { return request.auth != null && request.auth.uid == uid; }
       // Ficha criada quando a pessoa aceita as condições. Sem ela não se guarda nada.

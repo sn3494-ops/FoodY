@@ -66,3 +66,14 @@ cd testes && node f2.js 0/3 && node f2.js 1/3 && node f2.js 2/3 && node t_vel.js
 ## Privacidade
 
 O repositório é público. Nunca guardar aqui ementas reais, pesos, compras ou eventos do calendário. O `.gitignore` já exclui os dados do widget.
+
+## Preços partilhados (só no site, com conta)
+
+- Coleção `precos` no Firestore: um registo por pessoa, loja e produto. O nome do registo é `sha256(uid|loja|produto)`, por isso não mostra de quem é, e as regras confirmam-no.
+- Só seguem preços de produtos que a app já conhece, e só de quem ligou a partilha. Esperam 9 segundos, para o "Anular" funcionar.
+- Contam os últimos 30 dias. Um preço a mais do dobro ou menos de metade do habitual precisa de duas pessoas.
+- Sem as regras de `site/conta/firestore.rules` publicadas na consola, a app continua a funcionar e guarda os preços em espera.
+
+## Semana com orçamento
+
+`orcP` em `app/mais.js` experimenta ementas com cada vez mais peso no preço e fica com a primeira que cabe no valor. Com `s:budget` definido, "Planear por mim" também o respeita.

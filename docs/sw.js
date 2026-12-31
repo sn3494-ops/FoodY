@@ -1,5 +1,5 @@
 // Abre o site sem internet. fazer.py preenche a versão e os ficheiros.
-const C='ementa-66924604701d',F=["./", "app.js", "mais.js", "dados.js", "dados2.js", "nutri.js", "prices.json", "conta.js", "config.js", "nuvem.js", "figtree.woff2", "gabarito.woff2", "icone.png", "icone-192.png", "manifest.webmanifest"];
+const C='ementa-7e0d31e9fa9d',F=["./", "app.js", "mais.js", "dados.js", "dados2.js", "nutri.js", "prices.json", "conta.js", "config.js", "nuvem.js", "figtree.woff2", "gabarito.woff2", "icone.png", "icone-192.png", "manifest.webmanifest"];
 const base=new URL('./',self.location).pathname;
 // Guarda tudo ou nada, para nunca misturar versões
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
